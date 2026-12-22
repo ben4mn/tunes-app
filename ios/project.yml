@@ -1,0 +1,53 @@
+# Fill in before building: DEVELOPMENT_TEAM, SPOTIFY_CLIENT_ID, and your own prefix instead of com.example
+# (also in the keychain group). The sign-in page in Shared/Spotify.swift can stay as it is.
+name: Tunes
+options: { bundleIdPrefix: com.example, deploymentTarget: { iOS: "26.0" }, createIntermediateGroups: true }
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    DEVELOPMENT_TEAM: YOUR_TEAM_ID
+    CODE_SIGN_STYLE: Automatic
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    SPOTIFY_CLIENT_ID: YOUR_SPOTIFY_CLIENT_ID
+targets:
+  Tunes:
+    type: application
+    platform: iOS
+    sources: [App, Shared]
+    dependencies: [{ target: TunesWidgets }]
+    settings: { base: { PRODUCT_BUNDLE_IDENTIFIER: com.example.tunes, ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon, TARGETED_DEVICE_FAMILY: "1,2" } }
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: Tunes
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        UILaunchScreen: {}
+        SpotifyClientID: $(SPOTIFY_CLIENT_ID)
+        KeychainGroup: $(AppIdentifierPrefix)com.example.tunes.shared
+        LSApplicationQueriesSchemes: [spotify]
+        ITSAppUsesNonExemptEncryption: false
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+    entitlements:
+      path: App/Tunes.entitlements
+      properties:
+        keychain-access-groups: [$(AppIdentifierPrefix)com.example.tunes.shared]
+  TunesWidgets:
+    type: app-extension
+    platform: iOS
+    sources: [Widgets, Shared]
+    settings: { base: { PRODUCT_BUNDLE_IDENTIFIER: com.example.tunes.widgets, TARGETED_DEVICE_FAMILY: "1,2" } }
+    info:
+      path: Widgets/Info.plist
+      properties:
+        CFBundleDisplayName: Tunes
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        SpotifyClientID: $(SPOTIFY_CLIENT_ID)
+        KeychainGroup: $(AppIdentifierPrefix)com.example.tunes.shared
+        NSExtension: { NSExtensionPointIdentifier: com.apple.widgetkit-extension }
+    entitlements:
+      path: Widgets/TunesWidgets.entitlements
+      properties:
+        keychain-access-groups: [$(AppIdentifierPrefix)com.example.tunes.shared]

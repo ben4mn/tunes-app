@@ -1,0 +1,443 @@
+/* Car Mode: iTunes 10 metal and LCD, scaled up for a dash mount. */
+.car {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: max(10px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom))
+    max(14px, env(safe-area-inset-left));
+  background: linear-gradient(#d9d9d9, #b9b9b9 40%, #a6a6a6);
+  font-family: 'Lucida Grande', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  color: #222;
+  -webkit-user-select: none;
+  user-select: none;
+  animation: carIn 0.45s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+@keyframes carIn {
+  from {
+    opacity: 0;
+    transform: scale(1.04);
+  }
+}
+.car button {
+  font-family: inherit;
+  -webkit-tap-highlight-color: transparent;
+  cursor: pointer;
+}
+
+.car-top {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.car-exit {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid #7d7d7d;
+  background: linear-gradient(#fdfdfd, #d3d3d3);
+  color: #444;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+.car-brand {
+  flex: 1;
+  text-align: center;
+  font-weight: bold;
+  font-size: 15px;
+  color: #555;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.7);
+  letter-spacing: 0.5px;
+}
+.car-clock {
+  min-width: 44px;
+  text-align: right;
+  font-size: 22px;
+  font-weight: bold;
+  color: #333;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.7);
+  font-variant-numeric: tabular-nums;
+}
+
+.car-main {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  gap: 22px;
+  align-items: center;
+}
+.car-art {
+  position: relative;
+  height: 100%;
+  max-height: 100%;
+  aspect-ratio: 1;
+  max-width: 46%;
+  flex: none;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #000;
+  box-shadow:
+    0 10px 30px rgba(0, 0, 0, 0.45),
+    0 0 0 1px rgba(0, 0, 0, 0.4);
+  touch-action: pan-y;
+  transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+.car-art.nudge-next {
+  transform: translateX(-14px) rotateY(8deg);
+}
+.car-art.nudge-prev {
+  transform: translateX(14px) rotateY(-8deg);
+}
+.car-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+}
+.car-noart {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #555, #222);
+}
+.car-paused {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(0, 0, 0, 0.35);
+}
+
+.car-side {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  justify-content: center;
+}
+.car-lcd {
+  border-radius: 10px;
+  border: 1px solid #7b7d6b;
+  background: linear-gradient(#f3f6e0, #dde3c1 52%, #d3d9b4 53%, #e2e8c8);
+  box-shadow:
+    inset 0 2px 6px rgba(0, 0, 0, 0.25),
+    0 1px 0 rgba(255, 255, 255, 0.7);
+  padding: 14px 18px 12px;
+  text-align: center;
+}
+.car-title {
+  font-size: clamp(22px, 4.2vw, 40px);
+  font-weight: bold;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.car-artist {
+  margin-top: 4px;
+  font-size: clamp(15px, 2.4vw, 22px);
+  color: #4a4d3c;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.car-progress {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+  font-size: 14px;
+  font-weight: bold;
+  color: #4a4d3c;
+  font-variant-numeric: tabular-nums;
+}
+.car-bar {
+  flex: 1;
+  height: 10px;
+  border: 1px solid #555;
+  border-radius: 5px;
+  background: #f7f9ee;
+  overflow: hidden;
+}
+.car-bar i {
+  display: block;
+  height: 100%;
+  background: linear-gradient(#6b6b6b, #2b2b2b);
+  transition: width 1s linear;
+}
+
+.car-transport {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(16px, 4vw, 40px);
+}
+.car-btn {
+  width: clamp(78px, 13vw, 112px);
+  height: clamp(78px, 13vw, 112px);
+  border-radius: 50%;
+  border: 1px solid #6a6a6a;
+  color: #2e2e2e;
+  background: radial-gradient(circle at 50% 18%, #ffffff, #e6e6e6 45%, #c2c2c2 70%, #d9d9d9);
+  box-shadow:
+    0 3px 8px rgba(0, 0, 0, 0.35),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.15),
+    inset 0 2px 2px rgba(255, 255, 255, 0.9);
+  display: grid;
+  place-items: center;
+  transition: transform 0.08s;
+}
+.car-btn.big {
+  width: clamp(96px, 16vw, 140px);
+  height: clamp(96px, 16vw, 140px);
+}
+.car-btn:active {
+  transform: scale(0.94);
+  background: radial-gradient(circle at 50% 30%, #e9e9e9, #c9c9c9 60%, #b5b5b5);
+}
+
+.car-modes {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.car-pill {
+  height: 44px;
+  padding: 0 18px;
+  border-radius: 22px;
+  border: 1px solid #7a7a7a;
+  background: linear-gradient(#fdfdfd, #dadada);
+  font-size: 16px;
+  font-weight: bold;
+  color: #444;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.7);
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.car-pill.on {
+  color: #fff;
+  border-color: #1d4f99;
+  background: linear-gradient(#7db4f5, #2f74d6 55%, #2468c9);
+  text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.3);
+}
+.car-pill.where {
+  color: #1a5fc4;
+}
+
+.car-tiles {
+  flex: none;
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 2px 2px 4px;
+}
+.car-tiles::-webkit-scrollbar {
+  display: none;
+}
+.car-tile {
+  flex: none;
+  width: 104px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  border: 0;
+  background: none;
+  font-size: 13px;
+  font-weight: bold;
+  color: #333;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+.car-tile > span:last-child {
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.car-tile-art {
+  width: 104px;
+  height: 64px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: linear-gradient(135deg, #666, #333);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+  display: grid;
+  place-items: center;
+}
+.car-tile.shuffle .car-tile-art {
+  background: linear-gradient(#7db4f5, #2468c9);
+}
+.car-tile-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.car-tile:active .car-tile-art {
+  transform: scale(0.95);
+}
+
+.car-toast {
+  position: absolute;
+  left: 50%;
+  top: 70px;
+  transform: translateX(-50%);
+  padding: 10px 18px;
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.8);
+  color: #fff;
+  font-size: 16px;
+  max-width: 80%;
+  text-align: center;
+}
+
+.car-sheet-scrim {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: grid;
+  place-items: center;
+  animation: fadeIn 0.2s ease;
+}
+.car-sheet {
+  width: min(520px, 92%);
+  max-height: 88%;
+  overflow-y: auto;
+  border-radius: 14px;
+  padding: 16px;
+  background: linear-gradient(#e8e8e8, #c9c9c9);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.car-sheet h2 {
+  margin: 0 0 4px;
+  text-align: center;
+  font-size: 18px;
+  color: #444;
+}
+.car-sheet button {
+  min-height: 60px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0 18px;
+  border-radius: 10px;
+  border: 1px solid #888;
+  background: linear-gradient(#fff, #e2e2e2);
+  font-size: 20px;
+  font-weight: bold;
+  color: #333;
+  text-align: left;
+}
+.car-sheet button.on {
+  color: #1a5fc4;
+  border-color: #3c7bd6;
+}
+.car-sheet button.here {
+  color: #fff;
+  border-color: #1d4f99;
+  background: linear-gradient(#7db4f5, #2468c9);
+}
+.car-sheet button.cancel {
+  justify-content: center;
+  background: linear-gradient(#8a8a8a, #5a5a5a);
+  color: #fff;
+  border-color: #444;
+}
+.car-sheet small {
+  font-weight: normal;
+  color: #777;
+  font-size: 14px;
+}
+
+/* Portrait: art on top, controls under it, everything sized from the height left. */
+@media (orientation: portrait) {
+  .car {
+    gap: 8px;
+  }
+  .car-main {
+    flex-direction: column;
+    justify-content: center;
+    gap: 14px;
+  }
+  .car-art {
+    /* Takes whatever height is left; the width follows from the square. */
+    flex: 1 1 0;
+    min-height: 120px;
+    height: auto;
+    width: auto;
+    max-width: 100%;
+    aspect-ratio: 1;
+  }
+  .car-side {
+    width: 100%;
+    flex: none;
+    gap: 12px;
+  }
+  .car-lcd {
+    padding: 10px 14px;
+  }
+  .car-title {
+    font-size: clamp(20px, 6vw, 30px);
+  }
+  .car-btn {
+    width: clamp(64px, 18vw, 92px);
+    height: clamp(64px, 18vw, 92px);
+  }
+  .car-btn.big {
+    width: clamp(80px, 23vw, 112px);
+    height: clamp(80px, 23vw, 112px);
+  }
+  .car-pill {
+    height: 38px;
+    font-size: 14px;
+    padding: 0 14px;
+  }
+  .car-tile,
+  .car-tile-art {
+    width: 84px;
+  }
+  .car-tile-art {
+    height: 52px;
+  }
+}
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Short portrait screens (a folded Duo with Safari's bar): compact tiles without labels. */
+@media (orientation: portrait) and (max-height: 760px) {
+  .car-tile > span:last-child {
+    display: none;
+  }
+  .car-tile,
+  .car-tile-art {
+    width: 64px;
+  }
+  .car-tile-art {
+    height: 44px;
+  }
+  .car-progress {
+    margin-top: 6px;
+  }
+  .car-artist {
+    font-size: 15px;
+  }
+  .car-side {
+    gap: 10px;
+  }
+  .car-modes .car-pill {
+    height: 34px;
+  }
+}

@@ -1,0 +1,8 @@
+services:
+  tunes:
+    build:
+      context: .
+      args:
+        VITE_SPOTIFY_CLIENT_ID: ${VITE_SPOTIFY_CLIENT_ID:-}
+    ports: ["8080:80"]
+    restart: unless-stopped
